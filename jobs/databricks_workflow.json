@@ -1,0 +1,8 @@
+{
+  "name": "churn_etl_workflow",
+  "tasks": [
+    { "task_key": "ingest", "notebook_task": { "notebook_path": "notebooks/01_ingest" }},
+    { "task_key": "transform", "depends_on": [{"task_key": "ingest"}], "notebook_task": { "notebook_path": "notebooks/02_transform" }},
+    { "task_key": "validate", "depends_on": [{"task_key": "transform"}], "notebook_task": { "notebook_path": "notebooks/04_validation" }}
+  ]
+}

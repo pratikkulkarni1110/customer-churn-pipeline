@@ -1,0 +1,4 @@
+customer_id,signup_date,city,gender,age,plan
+C001,2022-01-15,Pune,M,28,monthly
+C002,2021-11-20,Mumbai,F,35,yearly
+C003,2022-02-10,Delhi,M,42,monthly

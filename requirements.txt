@@ -1,0 +1,6 @@
+pyspark==3.3.2
+delta-spark==2.2.0
+pytest
+databricks-cli
+pandas
+scikit-learn

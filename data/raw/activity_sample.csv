@@ -1,0 +1,4 @@
+event_id,customer_id,event_date,event_type,page,duration_seconds
+E001,C001,2022-08-01,login,home,120
+E002,C001,2022-08-01,view,product,30
+E003,C003,2022-07-29,login,home,10

@@ -1,0 +1,28 @@
+pipeline {
+  agent any
+  stages {
+    stage('Checkout') {
+      steps {
+        git branch: 'main', url: 'https://github.com/YOUR_USERNAME/customer-churn-pipeline.git'
+      }
+    }
+    stage('Install deps') {
+      steps {
+        sh 'python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt'
+      }
+    }
+    stage('Run tests') {
+      steps {
+        sh '. venv/bin/activate && pytest ci/tests -q'
+      }
+    }
+    stage('Deploy to Databricks') {
+      steps {
+        sh '''
+          databricks workspace import_dir notebooks /Repos/you/customer-churn-pipeline/notebooks --overwrite
+          databricks jobs create --json-file jobs/databricks_workflow.json || echo "job exists"
+        '''
+      }
+    }
+  }
+}

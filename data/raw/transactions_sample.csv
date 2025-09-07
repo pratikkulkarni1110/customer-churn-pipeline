@@ -1,0 +1,4 @@
+txn_id,customer_id,txn_date,amount,status
+T001,C001,2022-08-01,199.99,success
+T002,C001,2022-08-10,99.50,success
+T003,C002,2022-07-12,499.00,refund
